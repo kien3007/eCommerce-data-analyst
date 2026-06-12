@@ -1,0 +1,11 @@
+name: 'ecommerce_dbt'
+version: '1.0.0'
+config-version: 2
+profile: 'ecommerce_dbt'
+model-paths: ["models"]
+models:
+  ecommerce_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

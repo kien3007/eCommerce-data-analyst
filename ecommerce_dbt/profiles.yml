@@ -1,0 +1,10 @@
+ecommerce_dbt:
+  outputs:
+    dev:
+      type: starrocks
+      host: 127.0.0.1
+      port: 9030
+      schema: thelook
+      username: root
+      password: ""
+  target: dev

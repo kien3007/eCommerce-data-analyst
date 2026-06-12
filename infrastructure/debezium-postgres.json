@@ -1,0 +1,25 @@
+{
+  "name": "thelook-connector-v2",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "thelook",
+    "database.password": "thelook_password",
+    "database.dbname": "thelook",
+    "plugin.name": "pgoutput",
+    "table.include.list": "public.users,public.products,public.orders,public.order_items,public.events",
+    "topic.prefix": "thelook2",
+    "slot.name": "debezium_thelook_slot_v2",
+    "publication.name": "dbz_publication_v2",
+    "publication.autocreate.mode": "filtered",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false",
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false"
+  }
+}
